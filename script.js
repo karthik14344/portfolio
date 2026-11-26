@@ -58,6 +58,23 @@
     });
   }
 
+  // 3D robot (Spline scene), loaded only when the hero device is near the viewport
+  const device = $('#device');
+  const robot = $('#robot');
+  const robotWatch = new IntersectionObserver(async (entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    robotWatch.disconnect();
+    try {
+      const { Application } = await import('https://unpkg.com/@splinetool/runtime@1.12.36/build/runtime.js');
+      const app = new Application($('#robotCanvas'));
+      await app.load('https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode');
+      robot.classList.add('loaded');
+    } catch {
+      device.classList.add('no-robot');
+    }
+  }, { rootMargin: '400px' });
+  robotWatch.observe(device);
+
   // Counters
   const fmt = (n) => n.toLocaleString('en-US');
   const counter = new IntersectionObserver((entries) => {

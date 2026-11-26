@@ -53,9 +53,10 @@
   <p class="hero-sub reveal">I build AI systems</p>
   <p class="hero-lede reveal">CS engineer. I come as a package: apps, production ML and AI agents. <br>I build the product, and I keep it running.</p>
 
-  <div class="device reveal" role="img" aria-label="Example run of the CodeFix AI agent pipeline">
+  <div class="device reveal" id="device">
     <div class="device-bar"><i></i><i></i><i></i><span>codefix · run</span></div>
-    <div class="device-screen" id="terminal">
+    <div class="device-body">
+    <div class="device-screen" id="terminal" role="img" aria-label="Example run of the CodeFix AI agent pipeline">
       <p class="t-line"><b class="t-prompt">$</b> codefix fix "EU checkout total is wrong" --repo ./pyshop</p>
       <p class="t-line"><b class="t-agent">manager</b> dispatch → diagnoser</p>
       <p class="t-line"><b class="t-agent">diagnoser</b> ReAct · code_search("region") · read_file</p>
@@ -63,6 +64,11 @@
       <p class="t-line"><b class="t-agent">fixer</b> patch ready · reviewer approved</p>
       <p class="t-line"><b class="t-agent">tester</b> <em class="t-ok">46 passed</em> · 0 failed</p>
       <p class="t-line"><b class="t-agent">manager</b> PR prepared · waiting for your approval<i class="t-caret"></i></p>
+    </div>
+    <div class="robot" id="robot" aria-hidden="true">
+      <canvas id="robotCanvas"></canvas>
+      <span class="robot-loading">waking the agent…</span>
+    </div>
     </div>
   </div>
 
